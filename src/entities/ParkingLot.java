@@ -1,5 +1,7 @@
 package entities;
 
+import exceptions.DomainException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,11 +10,26 @@ public class ParkingLot {
     private List<Vehicle> vehicles = new ArrayList<Vehicle>();
 
     public void addVehicle(Vehicle vehicle) {
+        for (Vehicle v : vehicles) {
+            if (vehicle.getPlate().equals(v.getPlate())) {
+                throw new DomainException("Vehicle plate already exists!");
+            }
+        }
+
         vehicles.add(vehicle);
+    }
+
+    public Vehicle findVehicleByPlate(String plate) {
+        for (Vehicle v : vehicles) {
+            if (v.getPlate().equals(plate)) {
+                return v;
+            }
+        }
+
+        throw new DomainException("Vehicle plate not found!");
     }
 
     public List<Vehicle> listVehicles() {
         return List.copyOf(vehicles);
     }
-
 }

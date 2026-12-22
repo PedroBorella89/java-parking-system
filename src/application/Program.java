@@ -2,7 +2,9 @@ package application;
 
 import entities.ParkingLot;
 import entities.Vehicle;
+import exceptions.DomainException;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -18,7 +20,6 @@ public class Program {
         int option;
 
         do {
-
             System.out.println();
             System.out.println("===== PARKING SYSTEM =====");
             System.out.println();
@@ -38,19 +39,28 @@ public class Program {
                     System.out.print("Enter plate: ");
                     String plate = sc.nextLine();
                     Vehicle vehicle = new Vehicle(model, plate);
-                    parkingLot.addVehicle(vehicle);
-                    System.out.println("Vehicle registered!");
+
+                    try {
+                        parkingLot.addVehicle(vehicle);
+                        System.out.println("Vehicle registered!");
+                    } catch (DomainException ex) {
+                        System.out.println(ex.getMessage());
+                        System.out.println();
+                    }
                     break;
 
                 case 2:
                     System.out.println("===== PARKED VEHICLES =====");
                     System.out.println();
 
-                    if (parkingLot.listVehicles().isEmpty()) {
+                    List<Vehicle> parkedVehicles = parkingLot.listVehicles();
+
+                    if (parkedVehicles.isEmpty()) {
                         System.out.println("No vehicles parked.");
                     } else {
-                        for (Vehicle v : parkingLot.listVehicles()) {
+                        for (Vehicle v : parkedVehicles) {
                             System.out.println(v);
+                            System.out.println();
                         }
                     }
                     break;
@@ -62,7 +72,6 @@ public class Program {
                 default:
                     System.out.println("Invalid option!");
             }
-
         } while (option != 0);
 
         sc.close();
