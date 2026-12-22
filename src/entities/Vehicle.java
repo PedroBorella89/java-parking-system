@@ -14,7 +14,7 @@ public class Vehicle {
     public Vehicle(String model, String plate) {
         this.model = model;
         this.plate = plate;
-        this.entryTime = LocalDateTime.now();
+        this.entryTime = LocalDateTime.now().withNano(0);
     }
 
     public String getModel() {

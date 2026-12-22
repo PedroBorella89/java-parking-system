@@ -2,6 +2,8 @@ package entities;
 
 import exceptions.DomainException;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +21,10 @@ public class ParkingLot {
         vehicles.add(vehicle);
     }
 
+    public List<Vehicle> listVehicles() {
+        return List.copyOf(vehicles);
+    }
+
     public Vehicle findVehicleByPlate(String plate) {
         for (Vehicle v : vehicles) {
             if (v.getPlate().equals(plate)) {
@@ -29,7 +35,7 @@ public class ParkingLot {
         throw new DomainException("Vehicle plate not found!");
     }
 
-    public List<Vehicle> listVehicles() {
-        return List.copyOf(vehicles);
+    public Duration calculateParkingDuration(Vehicle vehicle, LocalDateTime exitTime) {
+        return Duration.between(vehicle.getEntryTime(), exitTime);
     }
 }

@@ -4,6 +4,9 @@ import entities.ParkingLot;
 import entities.Vehicle;
 import exceptions.DomainException;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
@@ -14,6 +17,7 @@ public class Program {
 
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
         ParkingLot parkingLot = new ParkingLot();
 
@@ -25,6 +29,7 @@ public class Program {
             System.out.println();
             System.out.println("1 - Register vehicle");
             System.out.println("2 - List parked vehicles");
+            System.out.println("3 - Vehicle checkout");
             System.out.println("0 - Exit");
             System.out.println();
             System.out.print("Choose an option: ");
@@ -62,6 +67,28 @@ public class Program {
                             System.out.println(v);
                             System.out.println();
                         }
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter the vehicle's plate: ");
+                    String searchPlate = sc.nextLine();
+
+                    try {
+                        Vehicle foundVehicle = parkingLot.findVehicleByPlate(searchPlate);
+                        System.out.println(foundVehicle);
+                        System.out.println();
+                        System.out.println("Enter exit date and time (dd/MM/yyyy HH:mm:ss): ");
+                        LocalDateTime exitTime = LocalDateTime.parse(sc.nextLine(), dtf);
+                        Duration duration = parkingLot.calculateParkingDuration(foundVehicle, exitTime);
+                        System.out.println();
+                        System.out.printf("Parking duration: %02dh %02dm %02ds%n",
+                                duration.toHours(),
+                                duration.toMinutesPart(),
+                                duration.toSecondsPart());
+                    } catch (DomainException ex) {
+                        System.out.println(ex.getMessage());
+                        System.out.println();
                     }
                     break;
 
