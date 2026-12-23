@@ -36,6 +36,10 @@ public class ParkingLot {
     }
 
     public Duration calculateParkingDuration(Vehicle vehicle, LocalDateTime exitTime) {
+        if (exitTime.isBefore(vehicle.getEntryTime())) {
+            throw new DomainException("Exit time cannot be before entry time!");
+        }
+        
         return Duration.between(vehicle.getEntryTime(), exitTime);
     }
 }

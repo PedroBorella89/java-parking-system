@@ -1,15 +1,17 @@
 package application;
 
-import entities.ParkingLot;
-import entities.Vehicle;
-import exceptions.DomainException;
-
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
+
+import entities.ParkingLot;
+import entities.Vehicle;
+import exceptions.DomainException;
 
 public class Program {
 
@@ -17,7 +19,7 @@ public class Program {
 
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss").withResolverStyle(ResolverStyle.STRICT);
 
         ParkingLot parkingLot = new ParkingLot();
 
@@ -89,6 +91,9 @@ public class Program {
                     } catch (DomainException ex) {
                         System.out.println(ex.getMessage());
                         System.out.println();
+                    } catch (DateTimeParseException ex) {
+                       System.out.println("Invalid date or time! Enter a valid date and time in dd/MM/yyyy HH:mm:ss format.");
+                       System.out.println();
                     }
                     break;
 
