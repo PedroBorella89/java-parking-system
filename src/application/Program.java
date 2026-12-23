@@ -32,6 +32,7 @@ public class Program {
             System.out.println("1 - Register vehicle");
             System.out.println("2 - List parked vehicles");
             System.out.println("3 - Vehicle checkout");
+            System.out.println("4 - Show total revenue");
             System.out.println("0 - Exit");
             System.out.println();
             System.out.print("Choose an option: ");
@@ -41,6 +42,8 @@ public class Program {
 
             switch (option) {
                 case 1:
+                    System.out.println("===== REGISTER VEHICLE =====");
+                    System.out.println();
                     System.out.print("Enter model: ");
                     String model = sc.nextLine();
                     System.out.print("Enter plate: ");
@@ -73,6 +76,8 @@ public class Program {
                     break;
 
                 case 3:
+                    System.out.println("===== CHECKOUT VEHICLE =====");
+                    System.out.println();
                     System.out.print("Enter the vehicle's plate: ");
                     String searchPlate = sc.nextLine();
 
@@ -89,7 +94,7 @@ public class Program {
                                 duration.toHours(),
                                 duration.toMinutesPart(),
                                 duration.toSecondsPart());
-                        System.out.printf("Parking fee: R$%.2f%n", parkingFee);
+                        System.out.printf("Parking fee: $%.2f%n", parkingFee);
                         System.out.println();
 
                         System.out.print("Confirm payment (Y/N): ");
@@ -97,6 +102,7 @@ public class Program {
                         System.out.println();
 
                         if (paymentConfirmation.equalsIgnoreCase("Y")) {
+                            parkingLot.completeCheckout(foundVehicle, parkingFee);
                             System.out.println("Payment confirmed successfully!");
                         } else if (paymentConfirmation.equalsIgnoreCase("N")) {
                             System.out.println("Payment cancelled!");
@@ -110,6 +116,12 @@ public class Program {
                        System.out.println("Invalid date or time! Enter a valid date and time.");
                        System.out.println();
                     }
+                    break;
+
+                case 4:
+                    System.out.println("===== TOTAL REVENUE =====");
+                    System.out.println();
+                    System.out.printf("Total revenue: $%.2f%n", parkingLot.getTotalRevenue());
                     break;
 
                 case 0:

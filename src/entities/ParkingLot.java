@@ -9,9 +9,14 @@ import java.util.List;
 
 public class ParkingLot {
 
-    private static final Double HOURLY_RATE = 5.0;
+    private static final double HOURLY_RATE = 5.0;
 
+    private double totalRevenue = 0.0;
     private List<Vehicle> vehicles = new ArrayList<Vehicle>();
+
+    public double getTotalRevenue() {
+        return totalRevenue;
+    }
 
     public void addVehicle(Vehicle vehicle) {
         for (Vehicle v : vehicles) {
@@ -54,5 +59,15 @@ public class ParkingLot {
         }
 
         return billableHours *  HOURLY_RATE;
+    }
+
+    public void completeCheckout(Vehicle vehicle, double parkingFee) {
+        boolean removed = vehicles.remove(vehicle);
+
+        if (!removed) {
+            throw new DomainException("Vehicle is no longer parked!");
+        }
+
+        totalRevenue += parkingFee;
     }
 }
