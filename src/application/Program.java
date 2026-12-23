@@ -90,6 +90,19 @@ public class Program {
                                 duration.toMinutesPart(),
                                 duration.toSecondsPart());
                         System.out.printf("Parking fee: R$%.2f%n", parkingFee);
+                        System.out.println();
+
+                        System.out.print("Confirm payment (Y/N): ");
+                        String paymentConfirmation = sc.nextLine();
+                        System.out.println();
+
+                        if (paymentConfirmation.equalsIgnoreCase("Y")) {
+                            System.out.println("Payment confirmed successfully!");
+                        } else if (paymentConfirmation.equalsIgnoreCase("N")) {
+                            System.out.println("Payment cancelled!");
+                        } else {
+                            System.out.println("Invalid input! Enter Y or N.");
+                        }
                     } catch (DomainException ex) {
                         System.out.println(ex.getMessage());
                         System.out.println();
