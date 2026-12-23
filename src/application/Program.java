@@ -83,16 +83,18 @@ public class Program {
                         System.out.println("Enter exit date and time (dd/MM/yyyy HH:mm:ss): ");
                         LocalDateTime exitTime = LocalDateTime.parse(sc.nextLine(), dtf);
                         Duration duration = parkingLot.calculateParkingDuration(foundVehicle, exitTime);
+                        double parkingFee = parkingLot.calculateParkingFee(duration);
                         System.out.println();
                         System.out.printf("Parking duration: %02dh %02dm %02ds%n",
                                 duration.toHours(),
                                 duration.toMinutesPart(),
                                 duration.toSecondsPart());
+                        System.out.printf("Parking fee: R$%.2f%n", parkingFee);
                     } catch (DomainException ex) {
                         System.out.println(ex.getMessage());
                         System.out.println();
                     } catch (DateTimeParseException ex) {
-                       System.out.println("Invalid date or time! Enter a valid date and time in dd/MM/yyyy HH:mm:ss format.");
+                       System.out.println("Invalid date or time! Enter a valid date and time.");
                        System.out.println();
                     }
                     break;

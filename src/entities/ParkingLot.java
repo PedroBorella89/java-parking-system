@@ -9,6 +9,8 @@ import java.util.List;
 
 public class ParkingLot {
 
+    private static final Double HOURLY_RATE = 5.0;
+
     private List<Vehicle> vehicles = new ArrayList<Vehicle>();
 
     public void addVehicle(Vehicle vehicle) {
@@ -41,5 +43,16 @@ public class ParkingLot {
         }
         
         return Duration.between(vehicle.getEntryTime(), exitTime);
+    }
+
+    public double calculateParkingFee(Duration duration) {
+        double totalHours = duration.toSeconds() / 3600.0;
+        double billableHours = Math.ceil(totalHours);
+
+        if (billableHours < 1) {
+            billableHours = 1;
+        }
+
+        return billableHours *  HOURLY_RATE;
     }
 }
