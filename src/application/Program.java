@@ -16,25 +16,17 @@ import exceptions.DomainException;
 public class Program {
 
     public static void main(String[] args) {
-
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss").withResolverStyle(ResolverStyle.STRICT);
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")
+                .withResolverStyle(ResolverStyle.STRICT);
 
         ParkingLot parkingLot = new ParkingLot();
 
         int option;
 
         do {
-            System.out.println();
-            System.out.println("===== PARKING SYSTEM =====");
-            System.out.println();
-            System.out.println("1 - Register vehicle");
-            System.out.println("2 - List parked vehicles");
-            System.out.println("3 - Vehicle checkout");
-            System.out.println("4 - Show total revenue");
-            System.out.println("0 - Exit");
-            System.out.println();
+            showMenu();
             System.out.print("Choose an option: ");
             option = sc.nextInt();
             sc.nextLine();
@@ -42,37 +34,11 @@ public class Program {
 
             switch (option) {
                 case 1:
-                    System.out.println("===== REGISTER VEHICLE =====");
-                    System.out.println();
-                    System.out.print("Enter model: ");
-                    String model = sc.nextLine();
-                    System.out.print("Enter plate: ");
-                    String plate = sc.nextLine();
-                    Vehicle vehicle = new Vehicle(model, plate);
-
-                    try {
-                        parkingLot.addVehicle(vehicle);
-                        System.out.println("Vehicle registered!");
-                    } catch (DomainException ex) {
-                        System.out.println(ex.getMessage());
-                        System.out.println();
-                    }
+                    registerVehicle(sc, parkingLot);
                     break;
 
                 case 2:
-                    System.out.println("===== PARKED VEHICLES =====");
-                    System.out.println();
-
-                    List<Vehicle> parkedVehicles = parkingLot.listVehicles();
-
-                    if (parkedVehicles.isEmpty()) {
-                        System.out.println("No vehicles parked.");
-                    } else {
-                        for (Vehicle v : parkedVehicles) {
-                            System.out.println(v);
-                            System.out.println();
-                        }
-                    }
+                    listVehicles(parkingLot);
                     break;
 
                 case 3:
@@ -87,8 +53,10 @@ public class Program {
                         System.out.println();
                         System.out.println("Enter exit date and time (dd/MM/yyyy HH:mm:ss): ");
                         LocalDateTime exitTime = LocalDateTime.parse(sc.nextLine(), dtf);
+                       
                         Duration duration = parkingLot.calculateParkingDuration(foundVehicle, exitTime);
                         double parkingFee = parkingLot.calculateParkingFee(duration);
+                        
                         System.out.println();
                         System.out.printf("Parking duration: %02dh %02dm %02ds%n",
                                 duration.toHours(),
@@ -134,5 +102,51 @@ public class Program {
         } while (option != 0);
 
         sc.close();
+    }
+    
+    private static void showMenu() {
+        System.out.println();
+        System.out.println("===== PARKING SYSTEM =====");
+        System.out.println();
+        System.out.println("1 - Register vehicle");
+        System.out.println("2 - List parked vehicles");
+        System.out.println("3 - Vehicle checkout");
+        System.out.println("4 - Show total revenue");
+        System.out.println("0 - Exit");
+        System.out.println();
+    }
+    
+    private static void registerVehicle(Scanner sc, ParkingLot parkingLot) {
+        System.out.println("===== REGISTER VEHICLE =====");
+        System.out.println();
+        System.out.print("Enter model: ");
+        String model = sc.nextLine();
+        System.out.print("Enter plate: ");
+        String plate = sc.nextLine();
+        Vehicle vehicle = new Vehicle(model, plate);
+
+        try {
+            parkingLot.addVehicle(vehicle);
+            System.out.println("Vehicle registered!");
+        } catch (DomainException ex) {
+            System.out.println(ex.getMessage());
+            System.out.println();
+        }
+    }
+    
+    private static void listVehicles(ParkingLot parkingLot) {
+        System.out.println("===== PARKED VEHICLES =====");
+        System.out.println();
+
+        List<Vehicle> parkedVehicles = parkingLot.listVehicles();
+
+        if (parkedVehicles.isEmpty()) {
+            System.out.println("No vehicles parked.");
+        } else {
+            for (Vehicle v : parkedVehicles) {
+                System.out.println(v);
+                System.out.println();
+            }
+        }
     }
 }

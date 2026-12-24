@@ -12,7 +12,7 @@ public class ParkingLot {
     private static final double HOURLY_RATE = 5.0;
 
     private double totalRevenue = 0.0;
-    private List<Vehicle> vehicles = new ArrayList<Vehicle>();
+    private List<Vehicle> vehicles = new ArrayList<>();
 
     public double getTotalRevenue() {
         return totalRevenue;
@@ -58,7 +58,7 @@ public class ParkingLot {
             billableHours = 1;
         }
 
-        return billableHours *  HOURLY_RATE;
+        return billableHours * HOURLY_RATE;
     }
 
     public void completeCheckout(Vehicle vehicle, double parkingFee) {
