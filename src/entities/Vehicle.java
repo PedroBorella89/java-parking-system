@@ -2,10 +2,11 @@ package entities;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 
 public class Vehicle {
 
-    private static final DateTimeFormatter DTF = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+    private static final DateTimeFormatter DTF = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private String model;
     private String plate;
@@ -14,7 +15,7 @@ public class Vehicle {
     public Vehicle(String model, String plate) {
         this.model = model;
         this.plate = plate;
-        this.entryTime = LocalDateTime.now().withNano(0);
+        this.entryTime = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
     }
 
     public String getModel() {

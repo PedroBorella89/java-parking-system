@@ -18,7 +18,7 @@ public class Program {
     public static void main(String[] args) {
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm:ss")
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm")
                 .withResolverStyle(ResolverStyle.STRICT);
 
         ParkingLot parkingLot = new ParkingLot();
@@ -42,54 +42,11 @@ public class Program {
                     break;
 
                 case 3:
-                    System.out.println("===== CHECKOUT VEHICLE =====");
-                    System.out.println();
-                    System.out.print("Enter the vehicle's plate: ");
-                    String searchPlate = sc.nextLine();
-
-                    try {
-                        Vehicle foundVehicle = parkingLot.findVehicleByPlate(searchPlate);
-                        System.out.println(foundVehicle);
-                        System.out.println();
-                        System.out.println("Enter exit date and time (dd/MM/yyyy HH:mm:ss): ");
-                        LocalDateTime exitTime = LocalDateTime.parse(sc.nextLine(), dtf);
-                       
-                        Duration duration = parkingLot.calculateParkingDuration(foundVehicle, exitTime);
-                        double parkingFee = parkingLot.calculateParkingFee(duration);
-                        
-                        System.out.println();
-                        System.out.printf("Parking duration: %02dh %02dm %02ds%n",
-                                duration.toHours(),
-                                duration.toMinutesPart(),
-                                duration.toSecondsPart());
-                        System.out.printf("Parking fee: $%.2f%n", parkingFee);
-                        System.out.println();
-
-                        System.out.print("Confirm payment (Y/N): ");
-                        String paymentConfirmation = sc.nextLine();
-                        System.out.println();
-
-                        if (paymentConfirmation.equalsIgnoreCase("Y")) {
-                            parkingLot.completeCheckout(foundVehicle, parkingFee);
-                            System.out.println("Payment confirmed successfully!");
-                        } else if (paymentConfirmation.equalsIgnoreCase("N")) {
-                            System.out.println("Payment cancelled!");
-                        } else {
-                            System.out.println("Invalid input! Enter Y or N.");
-                        }
-                    } catch (DomainException ex) {
-                        System.out.println(ex.getMessage());
-                        System.out.println();
-                    } catch (DateTimeParseException ex) {
-                       System.out.println("Invalid date or time! Enter a valid date and time.");
-                       System.out.println();
-                    }
+                    checkoutVehicle(sc, parkingLot, dtf);
                     break;
 
                 case 4:
-                    System.out.println("===== TOTAL REVENUE =====");
-                    System.out.println();
-                    System.out.printf("Total revenue: $%.2f%n", parkingLot.getTotalRevenue());
+                    showTotalRevenue(parkingLot);
                     break;
 
                 case 0:
@@ -148,5 +105,55 @@ public class Program {
                 System.out.println();
             }
         }
+    }
+
+    private static void checkoutVehicle(Scanner sc, ParkingLot parkingLot, DateTimeFormatter dtf) {
+        System.out.println("===== CHECKOUT VEHICLE =====");
+        System.out.println();
+        System.out.print("Enter the vehicle's plate: ");
+        String searchPlate = sc.nextLine();
+
+        try {
+            Vehicle foundVehicle = parkingLot.findVehicleByPlate(searchPlate);
+            System.out.println(foundVehicle);
+            System.out.println();
+            System.out.println("Enter exit date and time (dd/MM/yyyy HH:mm): ");
+            LocalDateTime exitTime = LocalDateTime.parse(sc.nextLine(), dtf);
+
+            Duration duration = parkingLot.calculateParkingDuration(foundVehicle, exitTime);
+            double parkingFee = parkingLot.calculateParkingFee(duration);
+
+            System.out.println();
+            System.out.printf("Parking duration: %02dh %02dm%n",
+                    duration.toHours(),
+                    duration.toMinutesPart());
+            System.out.printf("Parking fee: $%.2f%n", parkingFee);
+            System.out.println();
+
+            System.out.print("Confirm payment (Y/N): ");
+            String paymentConfirmation = sc.nextLine();
+            System.out.println();
+
+            if (paymentConfirmation.equalsIgnoreCase("Y")) {
+                parkingLot.completeCheckout(foundVehicle, parkingFee);
+                System.out.println("Payment confirmed successfully!");
+            } else if (paymentConfirmation.equalsIgnoreCase("N")) {
+                System.out.println("Payment cancelled!");
+            } else {
+                System.out.println("Invalid input! Enter Y or N.");
+            }
+        } catch (DomainException ex) {
+            System.out.println(ex.getMessage());
+            System.out.println();
+        } catch (DateTimeParseException ex) {
+            System.out.println("Invalid date or time! Enter a valid date and time.");
+            System.out.println();
+        }
+    }
+
+    private static void showTotalRevenue(ParkingLot parkingLot) {
+        System.out.println("===== TOTAL REVENUE =====");
+        System.out.println();
+        System.out.printf("Total revenue: $%.2f%n", parkingLot.getTotalRevenue());
     }
 }

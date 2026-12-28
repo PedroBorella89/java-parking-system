@@ -51,7 +51,7 @@ public class ParkingLot {
     }
 
     public double calculateParkingFee(Duration duration) {
-        double totalHours = duration.toSeconds() / 3600.0;
+        double totalHours = duration.toMinutes() / 60.0;
         double billableHours = Math.ceil(totalHours);
 
         if (billableHours < 1) {
