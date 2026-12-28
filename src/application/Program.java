@@ -27,10 +27,7 @@ public class Program {
 
         do {
             showMenu();
-            System.out.print("Choose an option: ");
-            option = sc.nextInt();
-            sc.nextLine();
-            System.out.println();
+            option = readOption(sc);
 
             switch (option) {
                 case 1:
@@ -155,5 +152,20 @@ public class Program {
         System.out.println("===== TOTAL REVENUE =====");
         System.out.println();
         System.out.printf("Total revenue: $%.2f%n", parkingLot.getTotalRevenue());
+    }
+
+    private static int readOption(Scanner sc) {
+        System.out.print("Choose an option: ");
+
+        while (!sc.hasNextInt()) {
+            System.out.println("Invalid input. Please try again.");
+            sc.nextLine();
+            System.out.print("Choose an option: ");
+        }
+
+        int option = sc.nextInt();
+        sc.nextLine();
+        System.out.println();
+        return option;
     }
 }
