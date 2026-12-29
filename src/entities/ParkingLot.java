@@ -9,7 +9,8 @@ import java.util.List;
 
 public class ParkingLot {
 
-    private static final double HOURLY_RATE = 5.0;
+    private static final double BASIC_HOURLY_RATE = 10.0;
+    private static final double EXTRA_HOURLY_RATE = 5.0;
 
     private double totalRevenue = 0.0;
     private List<Vehicle> vehicles = new ArrayList<>();
@@ -58,7 +59,7 @@ public class ParkingLot {
             billableHours = 1;
         }
 
-        return billableHours * HOURLY_RATE;
+        return (billableHours - 1.0) * EXTRA_HOURLY_RATE + BASIC_HOURLY_RATE;
     }
 
     public void completeCheckout(Vehicle vehicle, double parkingFee) {
